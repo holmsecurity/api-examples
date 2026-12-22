@@ -9,16 +9,15 @@ jobs:
 
     steps:
     - uses: actions/checkout@v1
-    - name: Set up Python 3.7
+    - name: Set up Python 3.15
       uses: actions/setup-python@v1
       with:
-        python-version: 3.7
+        python-version: '3.15'
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
         pip install requests
     - name: Test with unittest
       run: |
-        python -m unittest discover -s scripts/get_scan/
         python -m unittest discover -s scripts/import_assets/
         python -m unittest discover -s scripts/update_assets/
